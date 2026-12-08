@@ -285,31 +285,6 @@ th {
     content: '\e80a'
 }
 
-/* carlito-regular - latin */
-@font-face {
-  font-display: swap; /* Check https://developer.mozilla.org/en-US/docs/Web/CSS/@font-face/font-display for other options. */
-  font-family: 'Carlito';
-  font-style: normal;
-  font-weight: 400;
-  src: url('../font/carlito-v4-latin-regular.woff2') format('woff2'); /* Chrome 36+, Opera 23+, Firefox 39+, Safari 12+, iOS 10+ */
-}
-/* carlito-italic - latin */
-@font-face {
-  font-display: swap; /* Check https://developer.mozilla.org/en-US/docs/Web/CSS/@font-face/font-display for other options. */
-  font-family: 'Carlito';
-  font-style: italic;
-  font-weight: 400;
-  src: url('../font/carlito-v4-latin-italic.woff2') format('woff2'); /* Chrome 36+, Opera 23+, Firefox 39+, Safari 12+, iOS 10+ */
-}
-/* carlito-700 - latin */
-@font-face {
-  font-display: swap; /* Check https://developer.mozilla.org/en-US/docs/Web/CSS/@font-face/font-display for other options. */
-  font-family: 'Carlito';
-  font-style: normal;
-  font-weight: 700;
-  src: url('../font/carlito-v4-latin-700.woff2') format('woff2'); /* Chrome 36+, Opera 23+, Firefox 39+, Safari 12+, iOS 10+ */
-}
-
 @font-face {
     font-family: 'Cardo';
     font-style: normal;
@@ -493,36 +468,8 @@ html.menu-active,
     overflow-y: hidden
 }
 
-/* Hide both input and output prompts */
-/* div.prompt {
-    display: none;
-} */
-
-/* Optional: Hide only input prompts or only output prompts */
-/* div.input_prompt {
-    display: none;
-}
-div.output_prompt {
-    display: none;
-} */
-div.prompt {
-  min-width: 0ex;
-}
-
-div.output_png {
-    max-width: 100%;
-}
-
-div.output_scroll {
-  overflow-x: auto;
-}
-
-div.output_area div.output_subarea {
-  overflow-x: visible;
-}
-
 body {
-    font: 400 2em / 1.5em 'Carlito', serif;
+    font: 400 2em / 1.5em 'Cardo', serif;
     color: #45484d;
     text-rendering: optimizeLegibility;
     -webkit-font-smoothing: antialiased;
@@ -531,7 +478,7 @@ body {
 }
 
 .contact-body {
-    font: 400 2em / 1.5em 'Carlito', serif;
+    font: 400 2em / 1.5em 'Cardo', serif;
     text-align: center;
     font-size: 1em;
     color: #45484d;
@@ -1032,13 +979,13 @@ img {
 }
 
 .inner {
-    max-width: 45em;
+    max-width: 38em;
     margin: 0 auto;
     padding: 0 2em
 }
 
 .inner-page {
-    max-width: 52em;
+    max-width: 45em;
     margin: 0 auto;
     padding: 0 2em
 }
