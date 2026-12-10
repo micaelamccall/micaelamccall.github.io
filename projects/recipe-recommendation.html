@@ -1260,17 +1260,13 @@ h6:hover .anchor-link {
 rated to predict the rating a user would give to an item [1].</p>
 <p><strong>Hybrid approaches</strong> aim to combine the strengths of multiple previously mentioned approaches.  This can be done in many ways, such as averaging results of CF and CB predictions, using the prediction from one approach as the input to another, and introducing more advanaced optimization techniques to apply elements from both CB and CF appraoches in one algorithm. [1, 7]</p>
 <h3 id="Project-Goals">Project Goals<a class="anchor-link" href="#Project-Goals">&#182;</a></h3><p>I aimed to explore and compare the performance of CB, CF, and hybrid recommender algorithms in the context of recipe recommendation, while leveraging recipe flavor profiles and recipe metadata (meal type, cooking technique, cooking time) in the recommendation.</p>
-<h3 id="Data-Sources">Data Sources<a class="anchor-link" href="#Data-Sources">&#182;</a></h3><p>The first data set is a set of recipes from Food.com, made available on as a Kaggle dataset
-(<a href="https://www.kaggle.com/datasets/shuyangli94/food-com-recipes-and-user-interactions?resource=download&amp;select=RAW_recipes.csv">https://www.kaggle.com/datasets/shuyangli94/food-com-recipes-and-user-interactions?resource=download&amp;select=RAW_recipes.csv</a>).
-The recipes data ncludes the name of the recipe, a description of the recipe, recipe tags, the nutritional value, the steps in make the recipe, and the ingredients.\
-The second data set is a set of recipe interactions also from Food.com and also made available through Kaggle
-(<a href="https://www.kaggle.com/datasets/shuyangli94/food-com-recipes-and-user-interactions?resource=download&amp;select=RAW_interactions.csv">https://www.kaggle.com/datasets/shuyangli94/food-com-recipes-and-user-interactions?resource=download&amp;select=RAW_interactions.csv</a>).
-This data set includes the rating and review given to a recipe by
-various users (recipe id matches up to the recipe id in the recipes data set above).\
-The third data set provides the flavor molecules and associated flavor profile for a given food (from
-<a href="https://cosylab.iiitd.edu.in/flavordb/">https://cosylab.iiitd.edu.in/flavordb/</a>). It is accessed via API calls for each ingredient in the recipes from the first datset.\
-A final data set provides ingredient lemmatization, or in orther words associating each possible ingredient with a \"base\" version of that ingredient (e.g. all types of lettuce become \"lettuce\"). Also made available through Kaggle
-(<a href="https://www.kaggle.com/datasets/shuyangli94/food-com-recipes-and-user-interactions/discussion/118716?resource=download&amp;select=ingr_map.pkl">https://www.kaggle.com/datasets/shuyangli94/food-com-recipes-and-user-interactions/discussion/118716?resource=download&amp;select=ingr_map.pkl</a>).</p>
+<h3 id="Data-Sources">Data Sources<a class="anchor-link" href="#Data-Sources">&#182;</a></h3><p>The first data set is a <a href="https://www.kaggle.com/datasets/shuyangli94/food-com-recipes-and-user-interactions?resource=download&amp;select=RAW_recipes.csv">set of recipes from Food.com</a>, made available on as a Kaggle dataset.
+The recipes data ncludes the name of the recipe, a description of the recipe, recipe tags, the nutritional value, the steps in make the recipe, and the ingredients.</p>
+<p>The second data set is a set of <a href="https://www.kaggle.com/datasets/shuyangli94/food-com-recipes-and-user-interactions?resource=download&amp;select=RAW_interactions.csv">recipe interactions also from Food.com</a> and also made available through Kaggle.
+This data set includes the rating and review given to a recipe by various users (recipe id matches up to the recipe id in the recipes data set above).</p>
+<p>The third data set provides the flavor molecules and associated flavor profile for a given food (from
+<a href="https://cosylab.iiitd.edu.in/flavordb/">https://cosylab.iiitd.edu.in/flavordb/</a>). It is accessed via API calls for each ingredient in the recipes from the first datset.</p>
+<p>A final data set provides <a href="https://www.kaggle.com/datasets/shuyangli94/food-com-recipes-and-user-interactions/discussion/118716?resource=download&amp;select=ingr_map.pkl">ingredient lemmatization</a>, or in orther words associating each possible ingredient with a \"base\" version of that ingredient (e.g. all types of lettuce become \"lettuce\").</p>
 <h3 id="Algorithm-Details">Algorithm Details<a class="anchor-link" href="#Algorithm-Details">&#182;</a></h3><p>For this project I coded each of the following algorithms from scratch using numpy and Pytorch, among other packages.</p>
 <h4 id="Collaborative-filtering-(CF)">Collaborative filtering (CF)<a class="anchor-link" href="#Collaborative-filtering-(CF)">&#182;</a></h4><p><strong>Nearest neighbors:</strong> calculate the nearest neighbors of a new user
 measured by cosine similarity:
@@ -2795,7 +2791,7 @@ matrices between 0 and 1. The shapes of these matrices are:</p>
 <p>I trained the model by performing Gradient Descent for 100 iterations according to the matrix updates in the notes. Below is the training
 loss across iterations and the distribution of testing predictions versus true ratings.</p>
 <p><div>
-<img src="../viz/MF_loss.png" width="500"/>
+<img src="../images/MF_loss.png" width="500"/>
 </div>
 <!-- ![MF_loss](../viz/MF_loss.png) --></p>
 
@@ -3264,7 +3260,7 @@ uniform distributions betwen 0 and 0.5. The three matrices had the following sha
 <p>As with previous factorization approach, I chose to use 40 latent factors and trained for 500 iterations. Below is the training
 loss across iterations and the distribution of testing predictions versus true ratings.</p>
 <p><div>
-<img src="../viz/MF_hybrid_loss.png" width="400"/>
+<img src="../images/MF_hybrid_loss.png" width="400"/>
 </div>
 <!-- ![MF_loss](../viz/MF_hybrid_loss.png) --></p>
 
@@ -3333,15 +3329,54 @@ loss across iterations and the distribution of testing predictions versus true r
 as ingredients, flavors, and cooking techniques universally improved the quality of user-recipe pair rating predictions. Overall, the best
 performance was actually found from vanilla CF, despite the fact that matrix factorization is commonly considered to be the most performant CF
 approach. I imagine that if I had the computational resources to train a matrix factorization model for longer and perform a complete hyperparameter tuning, would get better results for that model. 
-Compared to pure CB, CF approach did result in more accurate predictions, and combining content with vanilla CF improved the metrics in comparison with pure CB.
-|  Model                                  |  RMSE  |   MAE   |    Coverage |
-|  ---------------------------------------| -------| --------| ----------|
-|  Baseline                               |  2.5185|   2.04112|   1.0|
-|  Vanilla CF                             |  0.9805|   0.5617|    1.0|
-|  Matrix factorization CF                |  1.7859|   1.4959|    0.6837|
-|  CB                                     |  1.3987|   1.0338|    0.3343|
-|  Content-augmented CF                   |  1.0787|   0.8480|    0.9995|
-|  Content-augmented matrix factorization |  4.1741|   3.8136|    1.1|</p>
+Compared to pure CB, CF approach did result in more accurate predictions, and combining content with vanilla CF improved the metrics in comparison with pure CB.</p>
+<table>
+<thead><tr>
+<th>Model</th>
+<th>RMSE</th>
+<th>MAE</th>
+<th>Coverage</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Baseline</td>
+<td>2.5185</td>
+<td>2.04112</td>
+<td>1.0</td>
+</tr>
+<tr>
+<td>Vanilla CF</td>
+<td>0.9805</td>
+<td>0.5617</td>
+<td>1.0</td>
+</tr>
+<tr>
+<td>Matrix factorization CF</td>
+<td>1.7859</td>
+<td>1.4959</td>
+<td>0.6837</td>
+</tr>
+<tr>
+<td>CB</td>
+<td>1.3987</td>
+<td>1.0338</td>
+<td>0.3343</td>
+</tr>
+<tr>
+<td>Content-augmented CF</td>
+<td>1.0787</td>
+<td>0.8480</td>
+<td>0.9995</td>
+</tr>
+<tr>
+<td>Content-augmented matrix factorization</td>
+<td>4.1741</td>
+<td>3.8136</td>
+<td>1.1</td>
+</tr>
+</tbody>
+</table>
 <p>For future experimentation, I would want to investigate the extent of
 overlap of recipe content (ingredients, etc.) across recipes. It's
 possible that if there is a large amount of overlap, the result of
