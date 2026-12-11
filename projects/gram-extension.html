@@ -42,7 +42,7 @@
 
 
 
-    <meta name="description" content="Big Data in Healthcare, Deep Learning, Deep Learning, Graph-based Attention, RNNs, Domain-Specific Ontologies">
+    <meta name="description" content="Big Data in Healthcare, Deep Learning, Graph-based Attention, RNNs, Domain-Specific Ontologies">
 
     <meta name="author" content="micaelavmccall">
 
@@ -53,7 +53,7 @@
 <!-- Open Graph -->
 <meta property="og:site_name" content="Micaela's Portfolio"/>
 <meta property="og:title" content="Reproducing and Extending "Graph-based Attention Model for Healthcare Representation Learning""/>
-<meta property="og:description" content="Big Data in Healthcare, Deep Learning, Deep Learning, Graph-based Attention, RNNs, Domain-Specific Ontologies"/>
+<meta property="og:description" content="Big Data in Healthcare, Deep Learning, Graph-based Attention, RNNs, Domain-Specific Ontologies"/>
 <meta property="og:locale" content="en_US"/>
 <meta property="og:url" content="/projects/gram-extension"/>
 <meta property="og:type" content="article"/>
@@ -80,7 +80,7 @@
   },
   "image": "/theme/images/post-bg.jpg",
   "url": "/projects/gram-extension",
-  "description": "Big Data in Healthcare, Deep Learning, Deep Learning, Graph-based Attention, RNNs, Domain-Specific Ontologies"
+  "description": "Big Data in Healthcare, Deep Learning, Graph-based Attention, RNNs, Domain-Specific Ontologies"
 }
 </script>
 </head>
@@ -118,10 +118,10 @@
         </nav>
         <h1 class="post-title">Reproducing and Extending "Graph-based Attention Model for Healthcare Representation Learning"</h1>
         <!-- TODO : Proper class for headline -->
-        <!--             <span class="blog-description">Big Data in Healthcare, Deep Learning, Deep Learning, Graph-based Attention, RNNs, Domain-Specific Ontologies</span>
+        <!--             <span class="blog-description">Big Data in Healthcare, Deep Learning, Graph-based Attention, RNNs, Domain-Specific Ontologies</span>
  -->
         <span class="post-meta">
-              <span>Big Data in Healthcare, Deep Learning, Deep Learning, Graph-based Attention, RNNs, Domain-Specific Ontologies</span>
+              <span>Big Data in Healthcare, Deep Learning, Graph-based Attention, RNNs, Domain-Specific Ontologies</span>
             <!--                 <a href="/author/micaelavmccall.html">Micaela McCall</a>
             | <time datetime="Thu 01 May 2025">Thu 01 May 2025</time> -->
         </span>
@@ -1252,9 +1252,8 @@ h6:hover .anchor-link {
 </div><div class="inner_cell">
 <div class="text_cell_render border-box-sizing rendered_html">
 <p><strong><a href="https://github.gatech.edu/mmccall73/cse6250-teamj3">View project on GitHub</a></strong></p>
-<h3 id="Reproducing,-Modernizing,-and-Extending-&quot;GRAM:-Graph-based-Attention-Model-for-Healthcare-Representation-Learning&quot;-Deep-Learning-Architecture-by-Choi-et-al.">Reproducing, Modernizing, and Extending "GRAM: Graph-based Attention Model for Healthcare Representation Learning" Deep Learning Architecture by Choi et al.<a class="anchor-link" href="#Reproducing,-Modernizing,-and-Extending-&quot;GRAM:-Graph-based-Attention-Model-for-Healthcare-Representation-Learning&quot;-Deep-Learning-Architecture-by-Choi-et-al.">&#182;</a></h3><p>”GRAM: Graph-based Attention Model for Healthcare Representation Learning” (Choi et al. 2017) proposes a novel deep learning architecture that improves clinical prediction tasks by incorporating structured medical knowledge from ontologies (such as ICD or CCS hierarchies) into model training. The key idea is to address two common challenges in healthcare machine learning: data insufficiency (particularly for rare diagnoses) and lack of interpretability. GRAM introduces a graph-based attention mechanism that learns embeddings for medical concepts by dynamically weighting their relationships with ancestor concepts in a medical ontology. These embeddings are then used in a recurrent neural network (RNN) to predict future diagnoses from patient history. By leveraging hierarchical structure, GRAM generalizes better when training data is sparse and produces embeddings that align with clinical knowledge, making the model more interpretable.</p>
-<h3 id="Project-Goals">Project Goals<a class="anchor-link" href="#Project-Goals">&#182;</a></h3><p>This project focuses on reproducing key findings related to the performance of the GRAM model on sequential diagnosis prediction, specifically the hypothesis that GRAM outperforms traditional, non-graph-based sequence models (namely, recurrent neural networks (RNNs)), in terms of predictive accuracy. Additionally, this project assesses whether GRAM’s performance can be further improved by pre-training its initial embedding matrix using the GloVe (Global Vectors) method. According to the original study, GRAM with pre-trained embeddings achieved 10% higher accuracy for predicting low-frequency diagnoses (i.e., those within the 20th–40th percentile of occurrence) in comparison to a basic RNN. To test these claims, we implement and train the GloVe model and GRAM model with and without pre-trained embeddings using the optimal hyperparameters reported in the original
-paper. For comparison, we also train a basic RNN model with and without GloVe initialization, as well as a variant of GRAM that employs a randomly generated graph structure in place of the medical ontology.</p>
+<h3 id="Reproducing,-Modernizing,-and-Extending-&quot;GRAM:-Graph-based-Attention-Model-for-Healthcare-Representation-Learning&quot;-Deep-Learning-Architecture-by-Choi-et-al.">Reproducing, Modernizing, and Extending "GRAM: Graph-based Attention Model for Healthcare Representation Learning" Deep Learning Architecture by Choi et al.<a class="anchor-link" href="#Reproducing,-Modernizing,-and-Extending-&quot;GRAM:-Graph-based-Attention-Model-for-Healthcare-Representation-Learning&quot;-Deep-Learning-Architecture-by-Choi-et-al.">&#182;</a></h3><p>”GRAM: Graph-based Attention Model for Healthcare Representation Learning” (Choi et al. 2017) addresses two common challenges in healthcare machine learning, data insufficiency (e.g. for rare diagnoses) and lack of interpretability, by proposing a novel deep learning architecture that incorporates structured medical knowledge into model training. GRAM introduces a graph-based attention mechanism that learns embeddings for medical concepts by dynamically weighting their relationships with ontological ancestors. These embeddings are then used in a recurrent neural network (RNN) to predict future diagnoses from patient history. By leveraging hierarchical structure, GRAM generalizes better when training data is sparse and produces embeddings that align with clinical knowledge, making the model more interpretable.</p>
+<h3 id="Project-Goals">Project Goals<a class="anchor-link" href="#Project-Goals">&#182;</a></h3><p>This project focuses on reproducing key findings related to the performance of the GRAM model on sequential diagnosis prediction, specifically the hypothesis that GRAM outperforms traditional, non-graph-based sequence models (namely, recurrent neural networks (RNNs)), in terms of predictive accuracy. Additionally, this project assesses whether GRAM’s performance can be further improved by pre-training its initial embedding matrix using the GloVe (Global Vectors) method. According to the original study, GRAM with pre-trained embeddings achieved 10% higher accuracy for predicting low-frequency diagnoses (i.e., those within the 20th–40th percentile of occurrence) in comparison to a basic RNN. To test these claims, we implement and train the GloVe model and GRAM model with and without pre-trained embeddings using the optimal hyperparameters reported in the original paper. For comparison, we also train a basic RNN model with and without GloVe initialization, as well as a variant of GRAM that employs a randomly generated graph structure in place of the medical ontology.</p>
 <h3 id="Data-Sources">Data Sources<a class="anchor-link" href="#Data-Sources">&#182;</a></h3><ul>
 <li><p>Hospital admissions sequence data, including ICD-9 diagnoses per admission from <a href="https://physionet.org/content/mimiciii/1.4/">MIMIC-III Clinical Database</a>, accessed via Google Cloud BigQuery.</p>
 </li>
